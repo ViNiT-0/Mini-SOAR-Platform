@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini SOAR Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Mini SOAR - Security Dashboard</h1>
+    <p>Status: <span class="status">Monitoring</span></p>
+</header>
+
+<section class="summary">
+    <div class="card">
+        <h3>Total Incidents</h3>
+        <p id="totalCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>High Severity</h3>
+        <p id="highCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Open Incidents</h3>
+        <p id="openCount">0</p>
+    </div>
+</section>
+
+<section class="controls">
+    <button onclick="filterHigh()">Show High Severity Only</button>
+    <button onclick="loadIncidents()">Show All</button>
+</section>
+
+<section class="controls">
+    <button onclick="simulateAlert()">Simulate Security Alert</button>
+</section>
+
+<div style="margin-bottom:10px;">
+    <input type="text" id="searchIP" placeholder="Search by IP"
+           onkeyup="applyFilters()">
+
+    <select id="severityFilter" onchange="applyFilters()">
+        <option value="All">All Severity</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+</div>
+
+<section class="incident-table">
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Event</th>
+                <th>IP Address</th>
+                <th>Severity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="incidentBody">
+        </tbody>
+    </table>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

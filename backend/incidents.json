@@ -1,0 +1,16 @@
+[
+  {
+    "time": "10:30",
+    "event": "Failed Login",
+    "ip": "192.168.1.10",
+    "severity": "High",
+    "status": "Closed"
+  },
+  {
+    "time": "10:45",
+    "event": "Port Scan Detected",
+    "ip": "192.168.1.25",
+    "severity": "Medium",
+    "status": "Investigating"
+  }
+]
